@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>数学学習ルート：大学受験レベル別戦略（数学III不使用）</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Roboto', sans-serif;
+            background: #FFFFFF;
+            overflow-x: hidden;
+        }
+        
+        .slides-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+        }
+        
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+        
+        .slide.title {
+            background: linear-gradient(135deg, #1F4788 0%, #2C5F8D 100%);
+            color: #FFFFFF;
+            text-align: center;
+        }
+        
+        .slide.content {
+            background: #FFFFFF;
+            color: #333333;
+            text-align: left;
+        }
+        
+        /* Title Slide */
+        .title .badge {
+            display: inline-block;
+            background: #E74C3C;
+            color: #FFFFFF;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .title h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .title h2 {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .title .subtitle {
+            font-size: 24px;
+            font-weight: 700;
+            color: #E74C3C;
+            margin-bottom: 40px;
+        }
+        
+        .title .description {
+            font-size: 18px;
+            color: #F0F0F0;
+            line-height: 1.8;
+            max-width: 100%;
+            margin-top: 40px;
+        }
+        
+        /* Content Slide */
+        .content h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #1F4788;
+            margin-bottom: 16px;
+            width: 100%;
+        }
+        
+        .content .pattern-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #E74C3C;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+        
+        .content .meta {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        .steps {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background: #3498DB;
+            color: #FFFFFF;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .step-content {
+            flex: 1;
+            background: #F8F9FA;
+            padding: 16px;
+            border-left: 4px solid #3498DB;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #1F4788;
+            margin-bottom: 10px;
+        }
+        
+        .step-materials {
+            font-size: 15px;
+            color: #333333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .step-time {
+            font-size: 14px;
+            color: #666666;
+            font-weight: 700;
+        }
+        
+        /* Overview Grid */
+        .patterns-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        .pattern-card {
+            background: #EBF5FB;
+            border-left: 6px solid #3498DB;
+            padding: 20px;
+        }
+        
+        .pattern-card .number {
+            font-size: 22px;
+            font-weight: 900;
+            color: #1F4788;
+            margin-bottom: 8px;
+        }
+        
+        .pattern-card .title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1F4788;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .pattern-card .info {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.6;
+        }
+        
+        .pattern-card .info-row {
+            margin-bottom: 6px;
+        }
+        
+        .pattern-card .label {
+            font-weight: 700;
+            color: #1F4788;
+        }
+        
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #F8F9FA;
+            border-top: 2px solid #E0E0E0;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            gap: 10px;
+        }
+        
+        .nav-button {
+            background: #3498DB;
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            flex: 1;
+            max-width: 100px;
+        }
+        
+        .nav-button:disabled {
+            background: #CCCCCC;
+            cursor: not-allowed;
+        }
+        
+        .slide-counter {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1F4788;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .slide-dots {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            flex: 1;
+        }
+        
+        .dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #CCCCCC;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            color: #666666;
+        }
+        
+        .dot.active {
+            background: #1F4788;
+            color: #FFFFFF;
+        }
+        
+        @media (max-width: 480px) {
+            .slide {
+                padding: 30px 16px 120px 16px;
+            }
+            
+            .title h1 {
+                font-size: 36px;
+            }
+            
+            .title h2 {
+                font-size: 28px;
+            }
+            
+            .title .subtitle {
+                font-size: 20px;
+            }
+            
+            .title .description {
+                font-size: 16px;
+            }
+            
+            .content h1 {
+                font-size: 28px;
+            }
+            
+            .content .pattern-title {
+                font-size: 20px;
+            }
+            
+            .content .meta {
+                font-size: 14px;
+            }
+            
+            .step-title {
+                font-size: 16px;
+            }
+            
+            .step-materials {
+                font-size: 14px;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 8px;
+                padding: 8px 12px;
+            }
+            
+            .nav-button {
+                max-width: none;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+            
+            .slide-counter {
+                font-size: 14px;
+            }
+            
+            .dot {
+                width: 24px;
+                height: 24px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container" id="slidesContainer">
+        <!-- Slide 1: Title -->
+        <div class="slide title">
+            <div class="badge">生徒・保護者向け資料</div>
+            <h1>数学学習ルート</h1>
+            <h2>大学受験レベル別戦略</h2>
+            <div class="subtitle">（数学III不使用）</div>
+            <p class="description">
+                数学IIIを使用しない文系学生や薬学部・獣医学部志望者向けの効率的な数学学習ルートを提示します。基礎から応用まで、段階的に実力を高めるための学習計画と推奨教材をご紹介します。
+            </p>
+        </div>
+
+        <!-- Slide 2: Overview -->
+        <div class="slide content">
+            <h1>6つの学習パターン概要</h1>
+            <div class="patterns-grid">
+                <div class="pattern-card">
+                    <div class="number">パターン①</div>
+                    <div class="title">日東駒専・産近甲龍レベル</div>
+                    <div class="info">
+                        <div class="info-row"><span class="label">偏差値：</span>50前半</div>
+                        <div class="info-row"><span class="label">学習期間：</span>4ヶ月以上</div>
+                        <div class="info-row"><span class="label">ステップ数：</span>4つ</div>
+                    </div>
+                </div>
+                <div class="pattern-card">
+                    <div class="number">パターン②</div>
+                    <div class="title">成成明学・地方下位国公立・私立中堅薬学部</div>
+                    <div class="info">
+                        <div class="info-row"><span class="label">偏差値：</span>55前後</div>
+                        <div class="info-row"><span class="label">学習期間：</span>5ヶ月以上</div>
+                        <div class="info-row"><span class="label">ステップ数：</span>5つ</div>
+                    </div>
+                </div>
+                <div class="pattern-card">
+                    <div class="number">パターン③</div>
+                    <div class="title">MARCH・関関同立・中堅国公立・私立上位薬学部</div>
+                    <div class="info">
+                        <div class="info-row"><span class="label">偏差値：</span>55～60</div>
+                        <div class="info-row"><span class="label">学習期間：</span>6ヶ月以上</div>
+                        <div class="info-row"><span class="label">ステップ数：</span>6つ</div>
+                    </div>
+                </div>
+                <div class="pattern-card">
+                    <div class="number">パターン④</div>
+                    <div class="title">上智・理科大・上位国公立・獣医学科</div>
+                    <div class="info">
+                        <div class="info-row"><span class="label">偏差値：</span>60～62.5</div>
+                        <div class="info-row"><span class="label">学習期間：</span>6ヶ月以上</div>
+                        <div class="info-row"><span class="label">ステップ数：</span>6つ</div>
+                    </div>
+                </div>
+                <div class="pattern-card">
+                    <div class="number">パターン⑤</div>
+                    <div class="title">慶應・早稲田・旧帝（東大京大除く）</div>
+                    <div class="info">
+                        <div class="info-row"><span class="label">偏差値：</span>62.5～67.5</div>
+                        <div class="info-row"><span class="label">学習期間：</span>7ヶ月以上</div>
+                        <div class="info-row"><span class="label">ステップ数：</span>7つ</div>
+                    </div>
+                </div>
+                <div class="pattern-card">
+                    <div class="number">パターン⑥</div>
+                    <div class="title">東大・京大・一橋・医系単科大</div>
+                    <div class="info">
+                        <div class="info-row"><span class="label">偏差値：</span>70以上</div>
+                        <div class="info-row"><span class="label">学習期間：</span>7ヶ月以上</div>
+                        <div class="info-row"><span class="label">ステップ数：</span>8つ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Pattern 1 -->
+        <div class="slide content">
+            <h1>パターン①</h1>
+            <div class="pattern-title">日東駒専・産近甲龍レベル</div>
+            <div class="meta">目安偏差値：50前半 | 学習期間：4ヶ月以上</div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">数学1A基礎習得</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅰ・A / 白チャート数学ⅠA（★1~3）</div>
+                        <div class="step-time">所要時間：230時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">数学2B基礎習得</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅱ・B / 白チャート数学ⅡB（★1~3）</div>
+                        <div class="step-time">所要時間：250時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">応用・過去問演習</div>
+                        <div class="step-materials">教材：大学入試数学 落とせない必須101題 / 文系の数学 重要事項完全習得編</div>
+                        <div class="step-time">所要時間：130時間以上</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">実戦演習</div>
+                        <div class="step-materials">主要志望校3校 × 5年分の過去問演習</div>
+                        <div class="step-time">所要時間：30時間以上</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Pattern 2 -->
+        <div class="slide content">
+            <h1>パターン②</h1>
+            <div class="pattern-title">成成明学・地方下位国公立・私立中堅薬学部レベル</div>
+            <div class="meta">目安偏差値：55前後 | 学習期間：5ヶ月以上</div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">数学1A基礎習得</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅰ・A / 白チャート数学ⅠA（★1~3）</div>
+                        <div class="step-time">所要時間：230時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">数学2B基礎習得</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅱ・B / 白チャート数学ⅡB（★1~3）</div>
+                        <div class="step-time">所要時間：250時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">応用力強化</div>
+                        <div class="step-materials">教材：文系の数学 重要事項完全習得編 改訂版</div>
+                        <div class="step-time">所要時間：150時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">実戦演習</div>
+                        <div class="step-materials">教材：文系の数学 実戦力向上編 / 数学重要問題集</div>
+                        <div class="step-time">所要時間：200時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">過去問演習</div>
+                        <div class="step-materials">主要志望校3校 × 5年分（試験時間60分 + 復習時間120分）</div>
+                        <div class="step-time">所要時間：45時間以上</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Pattern 3 -->
+        <div class="slide content">
+            <h1>パターン③</h1>
+            <div class="pattern-title">MARCH・関関同立・中堅国公立・私立上位薬学部レベル</div>
+            <div class="meta">目安偏差値：55～60 | 学習期間：6ヶ月以上</div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">数学1A基礎</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅰ・A / 黄チャート数学ⅠA（★1~3のみ）</div>
+                        <div class="step-time">所要時間：230時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">数学2B基礎</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅱ・B / 黄チャート数学ⅡB（★1~3のみ）</div>
+                        <div class="step-time">所要時間：250時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">応用強化</div>
+                        <div class="step-materials">教材：黄チャート数学Ⅰ・Ⅱ（★4,5のみ）/ チョイス新標準問題集（A問題）</div>
+                        <div class="step-time">所要時間：80時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">実戦演習</div>
+                        <div class="step-materials">教材：文系の数学 実戦力向上編 / 数学重要問題集</div>
+                        <div class="step-time">所要時間：200時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">応用問題演習</div>
+                        <div class="step-materials">教材：チョイス新標準問題集（B問題）/ 数学重要問題集（B問題）</div>
+                        <div class="step-time">所要時間：100時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">過去問演習</div>
+                        <div class="step-materials">主要志望校3校 × 5年分（試験時間60分 + 復習時間120分）</div>
+                        <div class="step-time">所要時間：45時間以上</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Pattern 4 -->
+        <div class="slide content">
+            <h1>パターン④</h1>
+            <div class="pattern-title">上智・理科大・上位国公立・獣医学科レベル</div>
+            <div class="meta">目安偏差値：60～62.5 | 学習期間：6ヶ月以上</div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">数学1A基礎</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅰ・A / 青チャート数学ⅠA（★1~3のみ）</div>
+                        <div class="step-time">所要時間：280時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">数学2B基礎</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅱ・B / 青チャート数学ⅡB（★1~3のみ）</div>
+                        <div class="step-time">所要時間：300時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">青チャート応用</div>
+                        <div class="step-materials">教材：青チャート数学Ⅰ・Ⅱ（★4,5のみ）</div>
+                        <div class="step-time">所要時間：140時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">実戦演習</div>
+                        <div class="step-materials">教材：文系の数学 実戦力向上編 / 国公立標準問題集CanPass（国公立志望）</div>
+                        <div class="step-time">所要時間：200時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">応用問題演習</div>
+                        <div class="step-materials">教材：チョイス新標準問題集（B問題）/ 数学重要問題集（B問題）</div>
+                        <div class="step-time">所要時間：100時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">過去問演習</div>
+                        <div class="step-materials">主要志望校3校 × 5年分（試験時間90分 + 復習時間180分）</div>
+                        <div class="step-time">所要時間：70時間以上</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Pattern 5 -->
+        <div class="slide content">
+            <h1>パターン⑤</h1>
+            <div class="pattern-title">慶應・早稲田・旧帝（東大京大除く）レベル</div>
+            <div class="meta">目安偏差値：62.5～67.5 | 学習期間：7ヶ月以上</div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">数学1A基礎</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅰ・A / 青チャート数学ⅠA（★1~3）</div>
+                        <div class="step-time">所要時間：280時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">数学2B基礎</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅱ・B / 青チャート数学ⅡB（★1~3）</div>
+                        <div class="step-time">所要時間：300時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">青チャート応用</div>
+                        <div class="step-materials">教材：青チャート数学Ⅰ・Ⅱ（★4,5）</div>
+                        <div class="step-time">所要時間：140時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">1対1対応の演習</div>
+                        <div class="step-materials">教材：1対1対応の演習（数学I・A・II・B 三訂版）</div>
+                        <div class="step-time">所要時間：380時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">プラチカ演習</div>
+                        <div class="step-materials">教材：文系数学の良問プラチカ 数学Ⅰ・A・Ⅱ・B 四訂版</div>
+                        <div class="step-time">所要時間：200時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">応用問題演習</div>
+                        <div class="step-materials">教材：チョイス新標準問題集（B問題）/ 数学重要問題集（B問題）</div>
+                        <div class="step-time">所要時間：100時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <div class="step-title">過去問演習</div>
+                        <div class="step-materials">主要志望校3校 × 5年分（試験時間120分 + 復習時間240分）</div>
+                        <div class="step-time">所要時間：90時間以上</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Pattern 6 -->
+        <div class="slide content">
+            <h1>パターン⑥</h1>
+            <div class="pattern-title">東大・京大・一橋・医系単科大レベル</div>
+            <div class="meta">目安偏差値：70以上 | 学習期間：7ヶ月以上</div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">数学1A基礎</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅰ・A / 青チャート数学ⅠA（★1~3）</div>
+                        <div class="step-time">所要時間：280時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">数学2B基礎</div>
+                        <div class="step-materials">教材：やさしい高校数学 数学Ⅱ・B / 青チャート数学ⅡB（★1~3）</div>
+                        <div class="step-time">所要時間：300時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">青チャート応用</div>
+                        <div class="step-materials">教材：青チャート数学Ⅰ・Ⅱ（★4,5）</div>
+                        <div class="step-time">所要時間：140時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">1対1対応の演習</div>
+                        <div class="step-materials">教材：1対1対応の演習（数学I・A・II・B 三訂版）</div>
+                        <div class="step-time">所要時間：380時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">プラチカ演習</div>
+                        <div class="step-materials">教材：文系数学の良問プラチカ 数学Ⅰ・A・Ⅱ・B 四訂版</div>
+                        <div class="step-time">所要時間：200時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">テーマ別演習</div>
+                        <div class="step-materials">教材：入試数学の掌握（総論編・各論鍛錬編・各論実戦編）</div>
+                        <div class="step-time">所要時間：110時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <div class="step-title">応用問題演習</div>
+                        <div class="step-materials">教材：チョイス新標準問題集（B問題）/ 数学重要問題集（B問題）</div>
+                        <div class="step-time">所要時間：100時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">8</div>
+                    <div class="step-content">
+                        <div class="step-title">過去問演習</div>
+                        <div class="step-materials">主要志望校3校 × 5年分（試験時間120分 + 復習時間240分）</div>
+                        <div class="step-time">所要時間：90時間以上</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Pattern EX -->
+        <div class="slide content">
+            <h1>パターンEX</h1>
+            <div class="pattern-title">共通テスト対策ルート</div>
+            <div class="meta">共通テスト特化の対策方法</div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">志望校レベル別の基礎ステップ</div>
+                        <div class="step-materials">パターン①～⑥の各STEP1～2を実施。志望校のレベルに合わせた基礎固めを完成させます。</div>
+                        <div class="step-time">所要時間：各パターンに準ずる</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">共通テスト特化対策</div>
+                        <div class="step-materials">教材：チャート式大学入学共通テスト対策 数学IA+IIB（緑チャート）/ 短期攻略 大学入学共通テスト 数学 実戦編</div>
+                        <div class="step-time">所要時間：220時間</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">過去問・予想問題演習</div>
+                        <div class="step-materials">過去問+予想問題5年分を実施。試験時間140分 + 復習時間220分のサイクルで実戦演習。</div>
+                        <div class="step-time">所要時間：30時間以上</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Success Points -->
+        <div class="slide content">
+            <h1>数学学習を成功させるための重要ポイント</h1>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">段階的な学習の実施</div>
+                        <div class="step-materials">基礎から応用へと段階的に進むことが重要です。自分のレベルに合ったパターンを選択し、焦らず確実に各ステップを完了させましょう。基礎が不安な場合は1つ下のレベルから始めることをお勧めします。</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">復習と反復学習</div>
+                        <div class="step-materials">数学は復習が最も重要です。新しい内容を学んだ後、必ず前の内容を復習し、知識を定着させることが成功の鍵です。1週間後、1ヶ月後に同じ問題を解き直すことで、長期記憶に変わります。</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">過去問演習の活用</div>
+                        <div class="step-materials">志望校の過去問は、試験形式と出題傾向を理解する最高の教材です。各パターンの最終段階で、主要志望校3校の5年分に取り組み、得点力を最大化しましょう。</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">学習時間の効率的配分</div>
+                        <div class="step-materials">各パターンの所要時間を参考に、計画的に学習を進めます。毎日1.5～2時間の継続学習が、着実な実力向上につながります。1日1.5時間の継続学習が、最も大切です。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <button class="nav-button" id="prevBtn" onclick="previousSlide()">← 前へ</button>
+        <div class="slide-counter"><span id="slideNum">1</span> / <span id="totalSlides">10</span></div>
+        <div class="slide-dots" id="dotsContainer"></div>
+        <button class="nav-button" id="nextBtn" onclick="nextSlide()">次へ →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function initDots() {
+            const dotsContainer = document.getElementById('dotsContainer');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'dot';
+                dot.textContent = i + 1;
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+            updateDots();
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function updateSlideCounter() {
+            document.getElementById('slideNum').textContent = currentSlide + 1;
+            document.getElementById('totalSlides').textContent = totalSlides;
+        }
+
+        function updateButtons() {
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateDisplay();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateDisplay();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            slides.forEach(slide => slide.style.display = 'none');
+            slides[currentSlide].style.display = 'flex';
+            updateDots();
+            updateSlideCounter();
+            updateButtons();
+            
+            // Scroll to top
+            document.getElementById('slidesContainer').scrollTop = 0;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') previousSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        // Initialize
+        initDots();
+        updateDisplay();
+    </script>
+</body>
+</html>
